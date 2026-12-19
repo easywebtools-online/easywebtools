@@ -133,6 +133,28 @@ footer a{color:white;margin:8px}
 </div>
 
 
+<div class="tool">
+    <h3>Image to PDF</h3>
+    <p>Convert multiple images into a single PDF file.</p>
+
+    <input type="file" id="imageToPdfFiles" accept="image/*" multiple>
+
+    <button onclick="convertImagesToPDF()">Convert to PDF</button>
+
+    <div id="imageToPdfResult"></div>
+</div>
+
+<div class="tool">
+    <h3>PDF to Image</h3>
+    <p>Convert PDF pages into downloadable PNG images.</p>
+
+    <input type="file" id="pdfToImageFile" accept="application/pdf">
+
+    <button onclick="convertPDFToImages()">Convert to Images</button>
+
+    <div id="pdfToImageResult"></div>
+</div>
+
 </div>
 </main>
 
@@ -487,6 +509,188 @@ async function splitPDF() {
     console.error(error);
     result.textContent = error.message || 'Unable to split PDF. Please try again.';
   }
+}
+
+async function convertImagesToPDF() {
+    const input = document.getElementById("imageToPdfFiles");
+    const result = document.getElementById("imageToPdfResult");
+
+    if (!input.files.length) {
+        result.innerHTML = "Please select at least one image.";
+        return;
+    }
+
+    result.innerHTML = "Converting images to PDF...";
+
+    try {
+        if (!window.PDFLib) {
+            await new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+                script.src = "https://unpkg.com/pdf-lib/dist/pdf-lib.min.js";
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+
+        const { PDFDocument } = PDFLib;
+        const pdfDoc = await PDFDocument.create();
+
+        for (const file of input.files) {
+            const imageBitmap = await createImageBitmap(file);
+
+            const canvas = document.createElement("canvas");
+            canvas.width = imageBitmap.width;
+            canvas.height = imageBitmap.height;
+
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(imageBitmap, 0, 0);
+
+            const imageData = canvas.toDataURL("image/png");
+            const imageBytes = await fetch(imageData).then(r => r.arrayBuffer());
+
+            const image = await pdfDoc.embedPng(imageBytes);
+
+            const maxWidth = 595;
+            const maxHeight = 842;
+
+            const scale = Math.min(
+                maxWidth / image.width,
+                maxHeight / image.height
+            );
+
+            const width = image.width * scale;
+            const height = image.height * scale;
+
+            const page = pdfDoc.addPage([width, height]);
+
+            page.drawImage(image, {
+                x: 0,
+                y: 0,
+                width: width,
+                height: height
+            });
+
+            imageBitmap.close();
+        }
+
+        const pdfBytes = await pdfDoc.save();
+        const blob = new Blob([pdfBytes], {
+            type: "application/pdf"
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "images-to-pdf.pdf";
+        link.click();
+
+        URL.revokeObjectURL(url);
+
+        result.innerHTML = "PDF created successfully!";
+
+    } catch (error) {
+        console.error(error);
+        result.innerHTML = "Something went wrong. Please try again.";
+    }
+}
+
+async function convertPDFToImages() {
+    const input = document.getElementById("pdfToImageFile");
+    const result = document.getElementById("pdfToImageResult");
+
+    if (!input.files.length) {
+        result.innerHTML = "Please select a PDF file.";
+        return;
+    }
+
+    result.innerHTML = "Loading PDF converter...";
+
+    try {
+        if (!window.pdfjsLib) {
+            await new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+
+                script.src =
+                    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+
+                script.onload = resolve;
+                script.onerror = reject;
+
+                document.head.appendChild(script);
+            });
+        }
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        const file = input.files[0];
+        const arrayBuffer = await file.arrayBuffer();
+
+        const pdf = await pdfjsLib.getDocument({
+            data: new Uint8Array(arrayBuffer)
+        }).promise;
+
+        result.innerHTML = "";
+
+        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+            result.innerHTML +=
+                `<p>Converting page ${pageNumber} of ${pdf.numPages}...</p>`;
+
+            const page = await pdf.getPage(pageNumber);
+            const viewport = page.getViewport({ scale: 1.5 });
+
+            const canvas = document.createElement("canvas");
+            const context = canvas.getContext("2d");
+
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+
+            await page.render({
+                canvasContext: context,
+                viewport: viewport
+            }).promise;
+
+            const imageURL = canvas.toDataURL("image/png");
+
+            const section = document.createElement("div");
+            section.style.margin = "15px 0";
+
+            const heading = document.createElement("h4");
+            heading.textContent = "Page " + pageNumber;
+
+            const image = document.createElement("img");
+            image.src = imageURL;
+            image.style.maxWidth = "100%";
+            image.style.height = "auto";
+
+            const download = document.createElement("a");
+            download.href = imageURL;
+            download.download = "page-" + pageNumber + ".png";
+            download.textContent = "Download Page " + pageNumber;
+            download.style.display = "block";
+            download.style.margin = "10px 0";
+
+            section.appendChild(heading);
+            section.appendChild(image);
+            section.appendChild(download);
+
+            result.appendChild(section);
+
+            canvas.width = 0;
+            canvas.height = 0;
+        }
+
+        const success = document.createElement("p");
+        success.textContent = "All PDF pages converted successfully!";
+        result.prepend(success);
+
+    } catch (error) {
+        console.error(error);
+        result.innerHTML =
+            "Conversion failed. Please try another PDF file.";
+    }
 }
 
 </script>
