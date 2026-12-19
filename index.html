@@ -73,11 +73,23 @@ footer a{color:white;margin:8px}
 <p>Coming soon!</p>
 </div>
 
+
 <div class="tool" data-name="image compressor">
-<h3>📦 Image Compressor</h3>
-<p>Reduce image file sizes easily.</p>
-<p>Coming soon!</p>
+  <h3>📦 Image Compressor</h3>
+  <p>Compress JPG, PNG and WebP images directly in your browser.</p>
+
+  <input type="file" id="compressFile" accept="image/jpeg,image/png,image/webp">
+
+  <label>Compression quality: <span id="qualityValue">70%</span></label>
+
+  <input type="range" id="quality" min="10" max="95" value="70"
+  oninput="document.getElementById('qualityValue').textContent=this.value+'%'">
+
+  <button onclick="compressImage()">Compress Image</button>
+
+  <div id="compressResult"></div>
 </div>
+
 
 <div class="tool" data-name="pdf tools">
 <h3>📄 PDF Tools</h3>
@@ -124,6 +136,84 @@ document.querySelectorAll('.tool').forEach(el=>{
 el.style.display=el.dataset.name.includes(q)?'block':'none';
 });
 }
+
+let compressedImageURL = null;
+
+function compressImage() {
+  const fileInput = document.getElementById('compressFile');
+  const result = document.getElementById('compressResult');
+  const quality = Number(document.getElementById('quality').value) / 100;
+
+  const file = fileInput.files[0];
+
+  if (!file) {
+    alert('Please select an image first.');
+    return;
+  }
+
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    alert('Please select a JPG, PNG or WebP image.');
+    return;
+  }
+
+  result.textContent = 'Compressing...';
+
+  const img = new Image();
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+
+      canvas.toBlob(function(blob) {
+        if (!blob) {
+          result.textContent = 'Compression failed. Please try another image.';
+          return;
+        }
+
+        if (compressedImageURL) {
+          URL.revokeObjectURL(compressedImageURL);
+        }
+
+        compressedImageURL = URL.createObjectURL(blob);
+
+        const originalSize = (file.size / 1024).toFixed(2);
+        const newSize = (blob.size / 1024).toFixed(2);
+        const saved = ((1 - blob.size / file.size) * 100).toFixed(1);
+
+        result.innerHTML = `
+          <p><strong>Original:</strong> ${originalSize} KB</p>
+          <p><strong>Compressed:</strong> ${newSize} KB</p>
+          <p><strong>Size change:</strong> ${saved}%</p>
+          <img src="${compressedImageURL}" alt="Compressed preview"
+          style="max-width:100%;margin:12px 0;border-radius:8px">
+          <br>
+          <a href="${compressedImageURL}" download="compressed-image.webp">
+            <button type="button">Download Compressed Image</button>
+          </a>
+        `;
+      }, 'image/webp', quality);
+    };
+
+    img.onerror = function() {
+      result.textContent = 'Unable to read this image.';
+    };
+
+    img.src = e.target.result;
+  };
+
+  reader.onerror = function() {
+    result.textContent = 'Unable to read the selected file.';
+  };
+
+  reader.readAsDataURL(file);
+}
+
 </script>
 </body>
 </html>
