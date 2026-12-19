@@ -115,6 +115,23 @@ footer a{color:white;margin:8px}
   <div id="mergeResult"></div>
 </div>
 
+<div class="tool" data-name="pdf splitter">
+  <h3>✂️ PDF Splitter</h3>
+  <p>Extract selected pages from your PDF file.</p>
+
+  <input type="file" id="splitPdfFile" accept="application/pdf">
+
+  <label>Start Page</label>
+  <input type="number" id="startPage" min="1" placeholder="Enter start page">
+
+  <label>End Page</label>
+  <input type="number" id="endPage" min="1" placeholder="Enter end page">
+
+  <button onclick="splitPDF()">Split PDF</button>
+
+  <div id="splitResult"></div>
+</div>
+
 
 </div>
 </main>
@@ -385,6 +402,90 @@ async function mergePDFs() {
   } catch (error) {
     console.error(error);
     result.textContent = 'Unable to merge PDFs. Please check your files and try again.';
+  }
+}
+
+async function splitPDF() {
+  const fileInput = document.getElementById('splitPdfFile');
+  const startInput = document.getElementById('startPage');
+  const endInput = document.getElementById('endPage');
+  const result = document.getElementById('splitResult');
+
+  const file = fileInput.files[0];
+  const startPage = Number(startInput.value);
+  const endPage = Number(endInput.value);
+
+  if (!file) {
+    alert('Please select a PDF file.');
+    return;
+  }
+
+  if (file.type !== 'application/pdf') {
+    alert('Please select a valid PDF file.');
+    return;
+  }
+
+  if (!startPage || !endPage || startPage < 1 || endPage < startPage) {
+    alert('Please enter valid start and end pages.');
+    return;
+  }
+
+  result.textContent = 'Splitting PDF...';
+
+  try {
+    if (!window.PDFLib) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://unpkg.com/pdf-lib/dist/pdf-lib.min.js';
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+
+    const bytes = await file.arrayBuffer();
+    const originalPdf = await PDFLib.PDFDocument.load(bytes);
+
+    const totalPages = originalPdf.getPageCount();
+
+    if (endPage > totalPages) {
+      throw new Error('The end page exceeds the total number of pages.');
+    }
+
+    const newPdf = await PDFLib.PDFDocument.create();
+
+    const pageIndices = [];
+
+    for (let i = startPage - 1; i < endPage; i++) {
+      pageIndices.push(i);
+    }
+
+    const copiedPages = await newPdf.copyPages(
+      originalPdf,
+      pageIndices
+    );
+
+    copiedPages.forEach(page => newPdf.addPage(page));
+
+    const pdfBytes = await newPdf.save();
+
+    const blob = new Blob([pdfBytes], {
+      type: 'application/pdf'
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    result.innerHTML = `
+      <p><strong>Success!</strong> Your PDF has been split.</p>
+      <p>Extracted pages: ${startPage} to ${endPage}</p>
+      <a href="${url}" download="split-document.pdf">
+        <button type="button">Download Split PDF</button>
+      </a>
+    `;
+
+  } catch (error) {
+    console.error(error);
+    result.textContent = error.message || 'Unable to split PDF. Please try again.';
   }
 }
 
