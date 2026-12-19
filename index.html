@@ -67,6 +67,17 @@ footer a{color:white;margin:8px}
 <div id="qrResult"></div>
 </div>
 
+<div class="tool">
+    <h3>QR Code Scanner</h3>
+    <p>Upload a QR code image to scan and read its contents.</p>
+
+    <input type="file" id="qrScannerFile" accept="image/*">
+
+    <button onclick="scanQRCode()">Scan QR Code</button>
+
+    <div id="qrScannerResult"></div>
+</div>
+
 
 <div class="tool" data-name="image resizer">
   <h3>🖼️ Image Resizer</h3>
@@ -690,6 +701,94 @@ async function convertPDFToImages() {
         console.error(error);
         result.innerHTML =
             "Conversion failed. Please try another PDF file.";
+    }
+}
+
+async function scanQRCode() {
+    const input = document.getElementById("qrScannerFile");
+    const result = document.getElementById("qrScannerResult");
+
+    if (!input.files.length) {
+        result.textContent = "Please upload a QR code image.";
+        return;
+    }
+
+    result.textContent = "Scanning QR code...";
+
+    try {
+        if (!window.jsQR) {
+            await new Promise((resolve, reject) => {
+                const script = document.createElement("script");
+                script.src = "https://cdnjs.cloudflare.com/ajax/libs/jsqr/1.4.0/jsQR.min.js";
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+
+        const image = await createImageBitmap(input.files[0]);
+
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d", {
+            willReadFrequently: true
+        });
+
+        canvas.width = image.width;
+        canvas.height = image.height;
+
+        context.drawImage(image, 0, 0);
+
+        const imageData = context.getImageData(
+            0, 0, canvas.width, canvas.height
+        );
+
+        const code = jsQR(
+            imageData.data,
+            imageData.width,
+            imageData.height
+        );
+
+        image.close();
+
+        if (code) {
+            result.innerHTML = "";
+
+            const heading = document.createElement("h4");
+            heading.textContent = "QR Code Successfully Scanned!";
+
+            const output = document.createElement("textarea");
+            output.value = code.data;
+            output.readOnly = true;
+            output.style.width = "100%";
+            output.style.marginTop = "10px";
+
+            const copyButton = document.createElement("button");
+            copyButton.textContent = "Copy Result";
+
+            copyButton.onclick = async () => {
+                try {
+                    await navigator.clipboard.writeText(code.data);
+                    copyButton.textContent = "Copied!";
+                } catch (error) {
+                    output.select();
+                    document.execCommand("copy");
+                    copyButton.textContent = "Copied!";
+                }
+            };
+
+            result.appendChild(heading);
+            result.appendChild(output);
+            result.appendChild(copyButton);
+
+        } else {
+            result.textContent =
+                "No QR code found. Please upload a clearer image.";
+        }
+
+    } catch (error) {
+        console.error(error);
+        result.textContent =
+            "Scanning failed. Please try another image.";
     }
 }
 
