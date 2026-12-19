@@ -103,11 +103,18 @@ footer a{color:white;margin:8px}
 </div>
 
 
-<div class="tool" data-name="pdf tools">
-<h3>📄 PDF Tools</h3>
-<p>Useful PDF utilities in one place.</p>
-<p>Coming soon!</p>
+
+<div class="tool" data-name="pdf merger">
+  <h3>📄 PDF Merger</h3>
+  <p>Combine multiple PDF files into one PDF document.</p>
+
+  <input type="file" id="pdfFiles" accept="application/pdf" multiple>
+
+  <button onclick="mergePDFs()">Merge PDF Files</button>
+
+  <div id="mergeResult"></div>
 </div>
+
 
 </div>
 </main>
@@ -317,6 +324,68 @@ function resizeImage() {
   };
 
   reader.readAsDataURL(file);
+}
+
+async function mergePDFs() {
+  const fileInput = document.getElementById('pdfFiles');
+  const result = document.getElementById('mergeResult');
+  const files = Array.from(fileInput.files);
+
+  if (files.length < 2) {
+    alert('Please select at least two PDF files.');
+    return;
+  }
+
+  result.textContent = 'Merging PDF files...';
+
+  try {
+    if (!window.PDFLib) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://unpkg.com/pdf-lib/dist/pdf-lib.min.js';
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+
+    const mergedPdf = await PDFLib.PDFDocument.create();
+
+    for (const file of files) {
+      if (file.type !== 'application/pdf') {
+        throw new Error('Please select only PDF files.');
+      }
+
+      const bytes = await file.arrayBuffer();
+      const pdf = await PDFLib.PDFDocument.load(bytes);
+
+      const pages = await mergedPdf.copyPages(
+        pdf,
+        pdf.getPageIndices()
+      );
+
+      pages.forEach(page => mergedPdf.addPage(page));
+    }
+
+    const mergedBytes = await mergedPdf.save();
+
+    const blob = new Blob([mergedBytes], {
+      type: 'application/pdf'
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    result.innerHTML = `
+      <p><strong>Success!</strong> Your PDF files have been merged.</p>
+      <a href="${url}" download="merged-document.pdf">
+        <button type="button">Download Merged PDF</button>
+      </a>
+    `;
+
+  } catch (error) {
+    console.error(error);
+    result.textContent = 'Unable to merge PDFs. Please check your files and try again.';
+  }
 }
 
 </script>
