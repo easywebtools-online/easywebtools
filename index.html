@@ -139,7 +139,7 @@ footer a:hover{color:white;text-decoration:underline}
         with our free online Word Counter. Simply paste or type
         your text to get quick results.
     </p>
-    <textarea id="words" placeholder="Enter your text..." oninput="countWords()"></textarea>
+ <textarea id="words" aria-label="Text to count words and characters" placeholder="Enter your text..." oninput="countWords()"></textarea>
     <p id="count">Words: 0 | Characters: 0</p>
 </div>
 
@@ -150,8 +150,8 @@ footer a:hover{color:white;text-decoration:underline}
         Convert text to uppercase or lowercase instantly with our
         free online Case Converter. Change the letter case of
         sentences, paragraphs and other text in seconds.
-    </p>
-    <textarea id="caseText" placeholder="Enter your text..."></textarea>
+    </p> 
+ <textarea id="caseText" aria-label="Text to convert uppercase or lowercase" placeholder="Enter your text..."></textarea>
     <button onclick="convert('upper')">UPPERCASE</button>
     <button onclick="convert('lower')">lowercase</button>
 </div>
@@ -164,7 +164,7 @@ footer a:hover{color:white;text-decoration:underline}
         Generator. Turn website URLs, links and plain text into
         scannable QR codes that you can easily share.
     </p>
-    <input id="qrText" placeholder="Enter URL or text">
+     <input id="qrText" aria-label="Enter a URL or text to generate a QR code" placeholder="Enter URL or text">
     <button onclick="makeQR()">Generate QR</button>
     <div id="qrResult"></div>
 </div>
@@ -180,8 +180,7 @@ footer a:hover{color:white;text-decoration:underline}
         supported QR code information.
     </p>
 
-    <input type="file" id="qrScannerFile" accept="image/*">
-
+    <input type="file" id="qrScannerFile" accept="image/*" aria-label="Upload an image containing a QR code">
     <button onclick="scanQRCode()">Scan QR Code</button>
 
     <div id="qrScannerResult"></div>
@@ -197,13 +196,13 @@ footer a:hover{color:white;text-decoration:underline}
         without installing any software.
     </p>
 
-    <input type="file" id="resizeFile" accept="image/jpeg,image/png,image/webp">
+    <input type="file" id="resizeFile" accept="image/jpeg,image/png,image/webp" aria-label="Select an image to resize">
 
     <label>Width (pixels)</label>
-    <input type="number" id="resizeWidth" placeholder="Enter width">
+  <input type="number" id="resizeWidth" aria-label="Desired image width in pixels" placeholder="Enter width">
 
     <label>Height (pixels)</label>
-    <input type="number" id="resizeHeight" placeholder="Enter height">
+    <input type="number" id="resizeHeight" aria-label="Desired image height in pixels" placeholder="Enter height">
 
     <button onclick="resizeImage()">Resize Image</button>
 
@@ -222,11 +221,10 @@ footer a:hover{color:white;text-decoration:underline}
         without installing software.
     </p>
 
-    <input type="file" id="compressFile" accept="image/jpeg,image/png,image/webp">
-
+    <input type="file" id="compressFile" accept="image/jpeg,image/png,image/webp" aria-label="Select an image to compress">
     <label>Compression quality: <span id="qualityValue">70%</span></label>
 
-    <input type="range" id="quality" min="10" max="95" value="70"
+   <input type="range" id="quality" min="10" max="95" value="70" aria-label="Image compression quality" oninput="document.getElementById('qualityValue').textContent=this.value+'%'">
     oninput="document.getElementById('qualityValue').textContent=this.value+'%'">
 
     <button onclick="compressImage()">Compress Image</button>
@@ -244,8 +242,7 @@ footer a:hover{color:white;text-decoration:underline}
         and easily without installing additional software.
     </p>
 
-    <input type="file" id="pdfFiles" accept="application/pdf" multiple>
-
+     <input type="file" id="pdfFiles" accept="application/pdf" multiple aria-label="Select PDF files to merge">
     <button onclick="mergePDFs()">Merge PDF Files</button>
 
     <div id="mergeResult"></div>
@@ -260,14 +257,12 @@ footer a:hover{color:white;text-decoration:underline}
         PDF document quickly and easily without installing software.
     </p>
 
-    <input type="file" id="splitPdfFile" accept="application/pdf">
+    <input type="file" id="splitPdfFile" accept="application/pdf" aria-label="Select a PDF file to split">
 
     <label>Start Page</label>
-    <input type="number" id="startPage" min="1" placeholder="Enter start page">
-
+   <input type="number" id="startPage" min="1" aria-label="Starting page number" placeholder="Enter start page">
     <label>End Page</label>
-    <input type="number" id="endPage" min="1" placeholder="Enter end page">
-
+   <input type="number" id="endPage" min="1" aria-label="Ending page number" placeholder="Enter end page">
     <button onclick="splitPDF()">Split PDF</button>
 
     <div id="splitResult"></div>
@@ -283,7 +278,7 @@ footer a:hover{color:white;text-decoration:underline}
         Converter, without installing software.
     </p>
 
-    <input type="file" id="imageToPdfFiles" accept="image/*" multiple>
+    <input type="file" id="imageToPdfFiles" accept="image/*" multiple aria-label="Select images to convert into PDF">
 
     <button onclick="convertImagesToPDF()">Convert to PDF</button>
 
@@ -300,8 +295,7 @@ footer a:hover{color:white;text-decoration:underline}
         and easily without installing software.
     </p>
 
-    <input type="file" id="pdfToImageFile" accept="application/pdf">
-
+   <input type="file" id="pdfToImageFile" accept="application/pdf" aria-label="Select a PDF file to convert into images">
     <button onclick="convertPDFToImages()">Convert to Images</button>
 
     <div id="pdfToImageResult"></div>
