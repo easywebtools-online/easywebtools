@@ -205,22 +205,27 @@ footer a:hover{color:white;text-decoration:underline}
 </div>
 
 
+ 
 <div class="tool" data-name="image compressor">
-  <h3>📦 Image Compressor</h3>
-  <p>Compress JPG, PNG and WebP images directly in your browser.</p>
+    <h3>📦 Image Compressor</h3>
+    <p>
+        Compress JPG, PNG and WebP images online for free with our
+        Image Compressor. Reduce image file size, adjust compression
+        quality and optimize images directly in your browser
+        without installing software.
+    </p>
 
-  <input type="file" id="compressFile" accept="image/jpeg,image/png,image/webp">
+    <input type="file" id="compressFile" accept="image/jpeg,image/png,image/webp">
 
-  <label>Compression quality: <span id="qualityValue">70%</span></label>
+    <label>Compression quality: <span id="qualityValue">70%</span></label>
 
-  <input type="range" id="quality" min="10" max="95" value="70"
-  oninput="document.getElementById('qualityValue').textContent=this.value+'%'">
+    <input type="range" id="quality" min="10" max="95" value="70"
+    oninput="document.getElementById('qualityValue').textContent=this.value+'%'">
 
-  <button onclick="compressImage()">Compress Image</button>
+    <button onclick="compressImage()">Compress Image</button>
 
-  <div id="compressResult"></div>
+    <div id="compressResult"></div>
 </div>
-
 
 
 <div class="tool" data-name="pdf merger">
