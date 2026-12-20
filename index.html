@@ -240,12 +240,13 @@ footer a {
     </p>
 
     <input type="file" id="compressFile" accept="image/jpeg,image/png,image/webp" aria-label="Select an image to compress">
-    <label>Compression quality: <span id="qualityValue">70%</span></label>
+   <label>Compression quality: <span id="qualityValue">70%</span></label>
 
-   <input type="range" id="quality" min="10" max="95" value="70" aria-label="Image compression quality" oninput="document.getElementById('qualityValue').textContent=this.value+'%'">
-    oninput="document.getElementById('qualityValue').textContent=this.value+'%'">
+<input type="range" id="quality" min="10" max="95" value="70"
+aria-label="Image compression quality"
+oninput="document.getElementById('qualityValue').textContent=this.value+'%'">
 
-    <button onclick="compressImage()">Compress Image</button>
+<button onclick="compressImage()">Compress Image</button>
 
     <div id="compressResult"></div>
 </div>
