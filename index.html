@@ -8,48 +8,91 @@
 <meta name="description" content="EasyWebTools offers free online tools for QR codes, text editing, image utilities and more.">
 <title>EasyWebTools - Free Online Tools</title>
 <style>
+:root{
+  --ink:#172554;
+  --muted:#64748b;
+  --primary:#4f46e5;
+  --primary-dark:#3730a3;
+  --purple:#7c3aed;
+  --surface:#ffffff;
+  --page:#f6f8ff;
+  --line:#e5eaf5;
+  --shadow:0 14px 38px rgba(31,41,100,.08);
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#172033;background:#f7f9fc}
-header{background:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:bold;color:#2563eb}
-nav a{margin-left:20px;text-decoration:none;color:#334155}
-.hero{text-align:center;padding:75px 20px;background:#eaf2ff}
-.hero h1{font-size:42px;margin:0 0 15px}
-.hero p{color:#526078;font-size:17px}
-.search{padding:14px;width:min(90%,450px);border:1px solid #ccd5e2;border-radius:8px;margin-top:20px}
-.container{max-width:1100px;margin:45px auto;padding:0 20px}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.tool{background:white;padding:25px;border-radius:12px;border:1px solid #e5eaf1}
-.tool h3{margin-top:0}
-.tool p{color:#64748b}
-.tool button{background:#2563eb;color:white;border:0;padding:11px 18px;border-radius:7px;cursor:pointer}
-.tool textarea,.tool input{width:100%;padding:10px;margin:8px 0;border:1px solid #ccd5e2;border-radius:6px}
-.tool textarea{min-height:90px}
-footer{text-align:center;background:#172033;color:white;padding:30px}
-footer a{color:white;margin:8px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#1e293b;background:var(--page);line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,232,240,.85);padding:16px max(5%,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:24px;font-weight:850;letter-spacing:-.8px;color:var(--ink)}
+.logo span{color:var(--primary)}
+nav{display:flex;align-items:center;gap:25px}
+nav a{font-size:14px;font-weight:650;text-decoration:none;color:#475569;transition:color .2s}
+nav a:hover{color:var(--primary)}
+.hero{position:relative;overflow:hidden;text-align:center;padding:88px 20px 82px;color:white;background:linear-gradient(120deg,#3730a3 0%,#4f46e5 48%,#7c3aed 100%)}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.09)}
+.hero:before{width:360px;height:360px;top:-210px;left:-100px}
+.hero:after{width:430px;height:430px;right:-150px;bottom:-300px}
+.hero h1{position:relative;z-index:1;max-width:850px;margin:0 auto 16px;font-size:clamp(34px,5vw,58px);line-height:1.12;letter-spacing:-1.8px;font-weight:850}
+.hero p{position:relative;z-index:1;max-width:650px;margin:0 auto;color:#e0e7ff;font-size:18px}
+.search{position:relative;z-index:1;width:min(92%,560px);padding:17px 20px;border:1px solid rgba(255,255,255,.5);border-radius:14px;margin-top:30px;background:white;color:#172033;font:inherit;box-shadow:0 15px 35px rgba(20,20,80,.18);outline:none}
+.search:focus{box-shadow:0 0 0 4px rgba(255,255,255,.25),0 15px 35px rgba(20,20,80,.18)}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+#tools{padding-top:46px}
+.tools-heading{text-align:center;margin:0 0 28px}
+.tools-heading h2{font-size:32px;letter-spacing:-.8px;color:var(--ink);margin:0 0 8px}
+.tools-heading p{color:var(--muted);margin:0}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.tool{min-width:0;background:var(--surface);padding:25px;border-radius:18px;border:1px solid var(--line);box-shadow:0 5px 18px rgba(31,41,100,.035);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.tool:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c7d2fe}
+.tool h3{margin:0 0 8px;color:var(--ink);font-size:19px;letter-spacing:-.25px}
+.tool p{color:var(--muted);font-size:14px;margin:0 0 16px}
+.tool button,.tool a button{background:linear-gradient(110deg,var(--primary),var(--purple));color:white;border:0;padding:11px 17px;border-radius:10px;cursor:pointer;font:600 14px inherit;transition:filter .2s,transform .2s}
+.tool button:hover,.tool a button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.tool textarea,.tool input:not([type="file"]):not([type="range"]){width:100%;padding:12px 13px;margin:8px 0;border:1px solid #dbe2ef;border-radius:10px;background:#fbfcff;color:#1e293b;font:inherit;max-width:100%}
+.tool textarea{min-height:100px;resize:vertical}
+.tool input[type="file"]{display:block;width:100%;max-width:100%;margin:12px 0;padding:10px;border:1px dashed #c7d2fe;border-radius:10px;background:#f8faff;font-size:13px}
+.tool input[type="range"]{width:100%;accent-color:var(--primary)}
+.tool label{display:block;margin-top:10px;color:#475569;font-size:13px;font-weight:650}
+.tool img{height:auto}
+#about{margin-top:55px;margin-bottom:55px;padding:34px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #e0e7ff;border-radius:20px}
+#about h2{margin-top:0;color:var(--ink)}
+.intro-section{max-width:1180px;margin:45px auto 15px;padding:0 24px;line-height:1.8;color:#475569}
+.intro-section h2,.intro-section h3{color:var(--ink)}
+footer{background:#111b3b;color:white;padding:48px 24px 28px;margin-top:65px;text-align:center}
+footer h2{margin:0 0 8px;font-size:26px}
+footer p{color:#cbd5e1}
+footer a{color:#e0e7ff;text-decoration:none;margin:8px;font-size:14px}
+footer a:hover{color:white;text-decoration:underline}
+@media(max-width:640px){
+ header{padding:14px 18px;align-items:flex-start;flex-direction:column;gap:8px}
+ .logo{font-size:22px}
+ nav{gap:18px;flex-wrap:wrap}
+ .hero{padding:65px 18px 60px}
+ .hero p{font-size:16px}
+ .container{padding:0 16px}
+ #tools{padding-top:34px}
+ .tools{grid-template-columns:1fr;gap:16px}
+ .tool{padding:21px}
+ .tools-heading h2{font-size:27px}
+ #about{padding:25px 20px}
+}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">EasyWebTools</div>
+<div class="logo">Easy<span>Web</span>Tools</div>
 <nav><a href="#tools">Tools</a><a href="#about">About</a></nav>
 </header>
 
 <section class="hero">
-<h1>Free Online Tools for Everyone</h1>
-<p>Simple, fast and useful tools to make your everyday work easier.</p>
+<h1>Powerful Free Online Tools, All in One Place</h1>
+<p>Work smarter with simple, fast and free tools for text, images, QR codes and PDF files.</p>
 <input class="search" id="search" placeholder="Search online tools..." oninput="filterTools()">
 </section>
 
 <main class="container" id="tools">
  
-<section style="
-    max-width: 1100px;
-    margin: 40px auto;
-    padding: 30px 25px;
-    line-height: 1.8;
-    color: #334155;
-">
+<section class="intro-section">
     <h2 style="color: #172033;">
         Welcome to EasyWebTools
     </h2>
@@ -85,7 +128,7 @@ footer a{color:white;margin:8px}
     </p>
 </section>
 
-<h2>Explore Our Free Tools</h2>
+<div class="tools-heading"><h2>Explore Our Free Tools</h2><p>Choose a tool and get your task done in just a few clicks.</p></div>
 <div class="tools">
 
 <div class="tool" data-name="word counter">
@@ -111,7 +154,7 @@ footer a{color:white;margin:8px}
 <div id="qrResult"></div>
 </div>
 
-<div class="tool">
+<div class="tool" data-name="qr code scanner">
     <h3>QR Code Scanner</h3>
     <p>Upload a QR code image to scan and read its contents.</p>
 
@@ -188,7 +231,7 @@ footer a{color:white;margin:8px}
 </div>
 
 
-<div class="tool">
+<div class="tool" data-name="image to pdf">
     <h3>Image to PDF</h3>
     <p>Convert multiple images into a single PDF file.</p>
 
@@ -199,7 +242,7 @@ footer a{color:white;margin:8px}
     <div id="imageToPdfResult"></div>
 </div>
 
-<div class="tool">
+<div class="tool" data-name="pdf to image">
     <h3>PDF to Image</h3>
     <p>Convert PDF pages into downloadable PNG images.</p>
 
@@ -280,7 +323,7 @@ document.getElementById('qrResult').innerHTML=
 function filterTools(){
 let q=document.getElementById('search').value.toLowerCase();
 document.querySelectorAll('.tool').forEach(el=>{
-el.style.display=el.dataset.name.includes(q)?'block':'none';
+el.style.display=(el.dataset.name||el.textContent).toLowerCase().includes(q)?'block':'none';
 });
 }
 
