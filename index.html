@@ -785,8 +785,7 @@ async function convertImagesToPDF() {
         link.download = "images-to-pdf.pdf";
         link.click();
 
-        URL.revokeObjectURL(url);
-
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
         result.innerHTML = "PDF created successfully!";
 
     } catch (error) {
