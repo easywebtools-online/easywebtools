@@ -50,6 +50,21 @@ nav a:hover{color:var(--primary)}
 font-size: 14px;
 font-weight: 600;transition:filter .2s,transform .2s}
 .tool button:hover,.tool a button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+ .tool .download-link {
+    display: inline-block;
+    background: linear-gradient(110deg, var(--primary), var(--purple));
+    color: white;
+    padding: 11px 17px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tool .download-link:hover {
+    filter: brightness(1.08);
+}
 .tool textarea,.tool input:not([type="file"]):not([type="range"]){width:100%;padding:12px 13px;margin:8px 0;border:1px solid #dbe2ef;border-radius:10px;background:#fbfcff;color:#1e293b;font:inherit;max-width:100%}
 .tool textarea{min-height:100px;resize:vertical}
 .tool input[type="file"]{display:block;width:100%;max-width:100%;margin:12px 0;padding:10px;border:1px dashed #c7d2fe;border-radius:10px;background:#f8faff;font-size:13px}
@@ -448,9 +463,9 @@ function compressImage() {
           <img src="${compressedImageURL}" alt="Compressed preview"
           style="max-width:100%;margin:12px 0;border-radius:8px">
           <br>
-          <a href="${compressedImageURL}" download="compressed-image.webp">
-            <button type="button">Download Compressed Image</button>
-          </a>
+          <a class="download-link" href="${compressedImageURL}" download="compressed-image.webp">
+    Download Compressed Image
+</a>
         `;
       }, 'image/webp', quality);
     };
@@ -541,9 +556,9 @@ function resizeImage() {
 
           <br>
 
-          <a href="${resizedImageURL}" download="resized-image.webp">
-            <button type="button">Download Resized Image</button>
-          </a>
+          <a class="download-link" href="${resizedImageURL}" download="resized-image.webp">
+    Download Resized Image
+</a>
         `;
       }, 'image/webp', 0.92);
     };
@@ -613,9 +628,9 @@ async function mergePDFs() {
 
     result.innerHTML = `
       <p><strong>Success!</strong> Your PDF files have been merged.</p>
-      <a href="${url}" download="merged-document.pdf">
-        <button type="button">Download Merged PDF</button>
-      </a>
+      <a class="download-link" href="${url}" download="merged-document.pdf">
+    Download Merged PDF
+</a>
     `;
 
   } catch (error) {
@@ -697,9 +712,9 @@ async function splitPDF() {
     result.innerHTML = `
       <p><strong>Success!</strong> Your PDF has been split.</p>
       <p>Extracted pages: ${startPage} to ${endPage}</p>
-      <a href="${url}" download="split-document.pdf">
-        <button type="button">Download Split PDF</button>
-      </a>
+     <a class="download-link" href="${url}" download="split-document.pdf">
+    Download Split PDF
+</a>
     `;
 
   } catch (error) {
