@@ -118,7 +118,14 @@ footer a {
 <section class="hero">
  <h1>Free Online PDF, Image, Text & QR Code Tools</h1>
 <p>Work smarter with simple, fast and free tools for text, images, QR codes and PDF files.</p>
-<input class="search" id="search" placeholder="Search online tools..." oninput="filterTools()">
+ <input
+    class="search"
+    id="search"
+    type="search"
+    aria-label="Search available online tools"
+    placeholder="Search online tools..."
+    oninput="filterTools()"
+>
 </section>
 
 <main class="container" id="tools">
@@ -454,12 +461,13 @@ function compressImage() {
 
         const originalSize = (file.size / 1024).toFixed(2);
         const newSize = (blob.size / 1024).toFixed(2);
-        const saved = ((1 - blob.size / file.size) * 100).toFixed(1);
-
+       const sizeChange = blob.size <= file.size
+    ? `Reduced by ${((file.size - blob.size) / file.size * 100).toFixed(1)}%`
+    : `Increased by ${((blob.size - file.size) / file.size * 100).toFixed(1)}%`;
         result.innerHTML = `
           <p><strong>Original:</strong> ${originalSize} KB</p>
           <p><strong>Compressed:</strong> ${newSize} KB</p>
-          <p><strong>Size change:</strong> ${saved}%</p>
+          <p><strong>Size change:</strong> ${sizeChange}</p>
           <img src="${compressedImageURL}" alt="Compressed preview"
           style="max-width:100%;margin:12px 0;border-radius:8px">
           <br>
@@ -515,7 +523,10 @@ function resizeImage() {
     alert('Maximum width and height are 10000 pixels.');
     return;
   }
-
+if (width * height > 40000000) {
+    alert('The resized image cannot exceed 40 million pixels.');
+    return;
+}
   result.textContent = 'Resizing image...';
 
   const reader = new FileReader();
