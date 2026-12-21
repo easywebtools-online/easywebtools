@@ -605,7 +605,7 @@ async function mergePDFs() {
     if (!window.PDFLib) {
       await new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = 'https://unpkg.com/pdf-lib/dist/pdf-lib.min.js';
+        script.src = ' https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js';
         script.onload = resolve;
         script.onerror = reject;
         document.head.appendChild(script);
@@ -685,7 +685,7 @@ async function splitPDF() {
     if (!window.PDFLib) {
       await new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = 'https://unpkg.com/pdf-lib/dist/pdf-lib.min.js';
+        script.src =  'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js';
         script.onload = resolve;
         script.onerror = reject;
         document.head.appendChild(script);
@@ -757,7 +757,7 @@ async function convertImagesToPDF() {
         if (!window.PDFLib) {
             await new Promise((resolve, reject) => {
                 const script = document.createElement("script");
-                script.src = "https://unpkg.com/pdf-lib/dist/pdf-lib.min.js";
+                script.src = ' https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js';
                 script.onload = resolve;
                 script.onerror = reject;
                 document.head.appendChild(script);
