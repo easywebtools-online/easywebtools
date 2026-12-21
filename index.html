@@ -587,7 +587,8 @@ if (width * height > 40000000) {
 
   reader.readAsDataURL(file);
 }
-
+let mergedPdfURL = null;
+let splitPdfURL = null;
 async function mergePDFs() {
   const fileInput = document.getElementById('pdfFiles');
   const result = document.getElementById('mergeResult');
@@ -634,12 +635,15 @@ async function mergePDFs() {
     const blob = new Blob([mergedBytes], {
       type: 'application/pdf'
     });
+ if (mergedPdfURL) {
+    URL.revokeObjectURL(mergedPdfURL);
+}
 
-    const url = URL.createObjectURL(blob);
+mergedPdfURL = URL.createObjectURL(blob);
 
     result.innerHTML = `
       <p><strong>Success!</strong> Your PDF files have been merged.</p>
-      <a class="download-link" href="${url}" download="merged-document.pdf">
+      <a class="download-link" href=" ${mergedPdfURL}" download="merged-document.pdf">
     Download Merged PDF
 </a>
     `;
@@ -718,12 +722,16 @@ async function splitPDF() {
       type: 'application/pdf'
     });
 
-    const url = URL.createObjectURL(blob);
+    if (splitPdfURL) {
+    URL.revokeObjectURL(splitPdfURL);
+}
+
+splitPdfURL = URL.createObjectURL(blob);
 
     result.innerHTML = `
       <p><strong>Success!</strong> Your PDF has been split.</p>
       <p>Extracted pages: ${startPage} to ${endPage}</p>
-     <a class="download-link" href="${url}" download="split-document.pdf">
+     <a class="download-link" href=" ${splitPdfURL}" download="split-document.pdf">
     Download Split PDF
 </a>
     `;
