@@ -46,7 +46,9 @@ nav a:hover{color:var(--primary)}
 .tool:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c7d2fe}
 .tool h3{margin:0 0 8px;color:var(--ink);font-size:19px;letter-spacing:-.25px}
 .tool p{color:var(--muted);font-size:14px;margin:0 0 16px}
-.tool button,.tool a button{background:linear-gradient(110deg,var(--primary),var(--purple));color:white;border:0;padding:11px 17px;border-radius:10px;cursor:pointer;font:600 14px inherit;transition:filter .2s,transform .2s}
+.tool button,.tool a button{background:linear-gradient(110deg,var(--primary),var(--purple));color:white;border:0;padding:11px 17px;border-radius:10px;cursor:pointer; font-family: inherit;
+font-size: 14px;
+font-weight: 600;transition:filter .2s,transform .2s}
 .tool button:hover,.tool a button:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .tool textarea,.tool input:not([type="file"]):not([type="range"]){width:100%;padding:12px 13px;margin:8px 0;border:1px solid #dbe2ef;border-radius:10px;background:#fbfcff;color:#1e293b;font:inherit;max-width:100%}
 .tool textarea{min-height:100px;resize:vertical}
@@ -77,18 +79,14 @@ footer a:hover{color:white;text-decoration:underline}
  #about{padding:25px 20px}
 }
  
-/* Accessibility: Improve text contrast */
-.intro-section p {
+ /* Accessibility: Improve text contrast */
+.intro-section p,
+.tools-heading p,
+.tool p {
     color: #334155 !important;
 }
-/* Accessibility: Fix tools section text contrast */
-.tools-section > p {
-    color: #334155 !important;
-}
- body p {
-    color: #334155 !important;
-}
-/* Fix footer text contrast */
+
+/* Footer text contrast */
 footer p,
 footer a {
     color: #ffffff !important;
